@@ -1,121 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotipart - Music Player</title>
-    <link rel="stylesheet" href="SPOTIPART.css">
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+     <script src="script.js" defer></script>
+   <title>PawMart | Pet Care & Supplies</title>
 </head>
-
 <body>
-    <div class="app-layout">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <h1 class="logo">SpotiPart</h1>
-
-            <nav class="nav-links">
-                <button type="button" class="active" data-view="home">Home</button>
-                <button type="button" data-view="library">Library</button>
-            </nav>
-
-            <div class="playlists">
-                <button id="createPlaylistBtn">+ New Playlist</button>
-                <ul id="playlistList">
-                    <li><button type="button" data-playlist="favorites">Favorites</button></li>
-                    <li><button type="button" data-playlist="chill-vibes">Chill Vibes</button></li>
-                </ul>
+     <header>
+        <nav class="nav"><div class="logo">🐾 PawMart<span>Picks</span></div>
+        <div class="navlinks">
+            <a href="#shop">Shop</a>
+            <a href="#benefits">Why PawMart?</a>
+            <a href="#footer">Contact</a></div>
+            <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></nav>
+        </header>
+<main>
+<section class="hero"><div><div class="eyebrow">Happy pets, happy homes</div>
+    <h1>Everything your pet needs.</h1>
+    <p>Discover everyday essentials, tasty treats, cozy comforts, and care products for the furry family members you love.</p>
+    <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop the collection →</button></div>
+    <div class="hero-art">🐶 🐱</div>
+</section>
+<section class="section" id="shop">
+    <div class="section-head"><div>
+        <h2>Shop pet essentials</h2>
+        <p class="muted">Thoughtful picks for every tail, paw, and whisker.</p></div>
+        <div class="tools"><input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+            <select id="sort" onchange="renderProducts()">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option></select></div>
             </div>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-            <header class="top-bar">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search song or artist..."
-                >
-                <div class="top-right">
-                <div class="user-badge">BSIT-1B</div>
-                <img src="https://i.redd.it/rhqfiarq0xxh1.gif" alt="Looping gif" class="corner-gif">
-                </div>
-            </header>
-
-            <!-- FEATURED PLAYLIST -->
-            <section class="hero-banner">
-                <div class="hero-art">
-                    <img src="assets/playlist-banner.jpg" alt="Dog wrapped in a blanket holding a mug">
-                </div>
-                <div class="hero-text">
-                    <span class="tag">FEATURED PLAYLIST</span>
-                    <h2>SPOTIPAPART!</h2>
-                    <p>Curated for coding, study, and relaxing. Papart's music hub!</p>
-                    <button id="playAllBtn" class="primary-btn">▶ Play All</button>
-                </div>
-            </section>
-
-            <!-- SYNCHRONIZED LYRICS -->
-            <section class="lyrics-section">
-                <div class="lyrics-header">
-                    <span class="tag">NOW PLAYING</span>
-                    <h2>Lyrics:</h2>
-                </div>
-
-                <div id="lyricsContainer" class="lyrics-container" aria-live="polite">
-                    <p class="lyrics-placeholder">Play a song to see its lyrics...</p>
-                </div>
-            </section>
-
-            <!-- SONG LIST -->
-            <section class="tracks-section">
-                <h2 id="tracksTitle" class="section-title">Your Songs</h2>
-
-                <div class="tracks-header">
-                    <span>#</span>
-                    <span>Title &amp; Artist</span>
-                    <span>Album</span>
-                    <span>Duration</span>
-                </div>
-
-                <div id="tracksContainer" class="tracks-list">
-                    <!-- JavaScript displays songs here -->
-                </div>
-            </section>
-        </main>
+   <div class="categories" id="categories"></div>
+   <div class="products" id="products"></div>
+</section>
+<section class="section" id="benefits">
+    <div class="section-head"><div>
+        <h2>A little more love in every order</h2>
+        <p class="muted">A simple, friendly shopping experience for pet parents.</p></div>
     </div>
-
-    <!-- BOTTOM MUSIC PLAYER -->
-    <footer class="player-bar">
-        <div class="now-playing">
-            <div id="playerArt" class="player-art">🎵</div>
-            <div class="song-info">
-                <strong id="playerTitle">Select a track</strong>
-                <p id="playerArtist">Spotipart Player</p>
-            </div>
+    <div class="benefits"><div class="benefit"><span class="emoji">🚚</span><div>
+        <b>Convenient shopping</b>
+        <span class="muted">Browse pet essentials in one place.</span></div>
+    </div>
+    <div class="benefit">
+        <span class="emoji">💚</span><div>
+            <b>Pet-first picks</b>
+            <span class="muted">Useful products for daily care and play.</span></div>
         </div>
-
-        <div class="player-controls">
-            <div class="control-btns">
-                <button id="prevBtn" title="Previous">⏮</button>
-                <button id="playBtn" class="play-circle" title="Play">▶</button>
-                <button id="nextBtn" title="Next">⏭</button>
-            </div>
-
-            <div class="progress-wrap">
-                <span id="currentTime">0:00</span>
-                <input type="range" id="progressBar" value="0" min="0" max="100">
-                <span id="totalDuration">0:00</span>
-            </div>
-        </div>
-
-        <div class="volume-wrap">
-            <span>🔊</span>
-            <input type="range" id="volumeBar" value="80" min="0" max="100">
-        </div>
-    </footer>
-
-    <script src="SPOTIPART.js"></script>
+        <div class="benefit"><span class="emoji">🔒</span><div>
+            <b>Simple checkout demo</b>
+            <span class="muted">Review your order before placing it.</span></div></div></div>
+</section>
+</main><footer class="footer" id="footer">
+    <div class="logo" style="color:#fff">🐾 PawMart<span>Picks</span></div>
+    <p>Made with love for pets and the people who care for them.</p>
+    <small>© 2026 PawMart Picks · Demo storefront</small>
+</footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="close" onclick="closeCart()">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total"><div class="total-line">
+        <span>Subtotal</span>
+        <b id="subtotal">₱0.00</b></div>
+        <div class="total-line muted">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span></div>
+            <button class="primary checkout" onclick="checkout()">Continue to checkout</button></div></aside>
+    </div>
+<div class="modal" id="checkoutModal"><div class="modal-card"><div class="drawer-head">
+    <h2>Checkout</h2>
+    <button class="close" onclick="closeCheckout()">×</button></div>
+    <p class="muted">Enter your details to place this demo order.</p>
+    <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <label>Full name</label>
+        <input required id="customerName" placeholder="Your name">
+        <label>Email address</label>
+        <input required type="email" id="customerEmail" placeholder="you@example.com">
+        <label>Delivery address</label>
+        <input required id="customerAddress" placeholder="Street, barangay, city">
+        <div class="notice">Demo only: no payment will be collected and no order will be sent to a store.</div>
+        <button class="primary checkout" type="submit">Place demo order</button></form></div>
+    </div>
 </body>
 </html>
